@@ -25,8 +25,9 @@ public class CommandManager {
                             .then(Commands.literal("list").executes(context -> {
                                 handleList(context.getSource().getSender());
                                 return 1;
-                            }))
+                            }).requires(source -> source.getSender().hasPermission("zth.mymenu.command.list")))
                             .then(Commands.literal("open")
+                                    .requires(source -> source.getSender().hasPermission("zth.mymenu.command.open"))
                                     .then(Commands.argument("menu_id", StringArgumentType.string())
                                             .suggests((context, builder) -> {
                                                 MenuManager.getMenuIds().forEach(builder::suggest);
@@ -59,12 +60,13 @@ public class CommandManager {
                                                         }
                                                         return 1;
                                                     }))))
-                            .then(Commands.literal("colors").executes(context -> {
-                                if (context.getSource().getSender() instanceof Player player) {
-                                    handleColors(player);
-                                }
-                                return 1;
-                            }))
+                            .then(Commands.literal("colors")
+                                    .requires(source -> source.getSender() instanceof Player
+                                            && source.getSender().hasPermission("zth.mymenu.command.colors"))
+                                    .executes(context -> {
+                                        handleColors((Player) context.getSource().getSender());
+                                        return 1;
+                                    }))
                             .then(Commands.literal("reload")
                                     .requires(source -> source.getSender().hasPermission("zth.mymenu.command.reload"))
                                     .executes(context -> {
@@ -76,7 +78,8 @@ public class CommandManager {
 
             commands.register(
                     Commands.literal("menu")
-                            .requires(source -> source.getSender() instanceof Player)
+                            .requires(source -> source.getSender() instanceof Player
+                                    && source.getSender().hasPermission("zth.mymenu.command.menu"))
                             .executes(context -> {
                                 if (context.getSource().getSender() instanceof Player player) {
                                     MenuManager.openMenu(player, "quick_menu", null);

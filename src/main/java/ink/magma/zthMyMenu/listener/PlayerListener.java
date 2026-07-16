@@ -8,14 +8,14 @@ import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.event.player.PlayerToggleSneakEvent;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class PlayerListener implements Listener {
     // 存储玩家开始潜行的时间戳
-    private final Map<UUID, Long> sneakTimestamps = new HashMap<>();
-    private final long SNEAK_TIMEOUT = 2000; // 2秒超时
+    private static final long SNEAK_TIMEOUT = 2000;
+    private final Map<UUID, Long> sneakTimestamps = new ConcurrentHashMap<>();
 
     @EventHandler
     public void onPlayerToggleSneak(PlayerToggleSneakEvent event) {
@@ -36,21 +36,19 @@ public class PlayerListener implements Listener {
         Player player = event.getPlayer();
         UUID playerUUID = player.getUniqueId();
 
-        // 检查玩家是否在潜行计时列表中
-        if (sneakTimestamps.containsKey(playerUUID)) {
-            long sneakTime = sneakTimestamps.get(playerUUID);
+        Long sneakTime = sneakTimestamps.get(playerUUID);
+        if (sneakTime != null) {
             long currentTime = System.currentTimeMillis();
 
             if ((currentTime - sneakTime) <= SNEAK_TIMEOUT) {
-                // 时间在2秒内，判定为快捷操作
-                event.setCancelled(true); // 取消默认的物品交换行为
-                MenuManager.openMenu(player, "quick_menu", null); // 打开快捷菜单
-                sneakTimestamps.remove(playerUUID); // 重置状态
+                if (player.hasPermission("zth.mymenu.command.menu")) {
+                    event.setCancelled(true);
+                    MenuManager.openMenu(player, "quick_menu", null);
+                }
+                sneakTimestamps.remove(playerUUID, sneakTime);
             }
-            // 如果超过2秒，不做任何事，允许正常的物品交换
             else {
-                // 超时了, 移除该次潜行记录
-                sneakTimestamps.remove(playerUUID);
+                sneakTimestamps.remove(playerUUID, sneakTime);
             }
         }
     }

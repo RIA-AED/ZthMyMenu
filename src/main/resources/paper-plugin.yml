@@ -1,0 +1,12 @@
+name: ZthMyMenu
+version: "${version}"
+main: ink.magma.zthMyMenu.ZthMyMenu
+api-version: "26.1.2"
+authors: [Magma]
+folia-supported: true
+dependencies:
+  server:
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: true

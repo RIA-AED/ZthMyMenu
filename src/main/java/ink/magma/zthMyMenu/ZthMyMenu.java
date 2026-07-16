@@ -2,6 +2,8 @@ package ink.magma.zthMyMenu;
 
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.permissions.Permission;
+import org.bukkit.permissions.PermissionDefault;
 
 import ink.magma.zthMyMenu.command.CommandManager;
 import ink.magma.zthMyMenu.listener.PlayerListener;
@@ -15,11 +17,22 @@ public final class ZthMyMenu extends JavaPlugin {
     public static Economy econ = null;
 
     @Override
+    public void onLoad() {
+        registerPermission("zth.mymenu.command.menu", PermissionDefault.TRUE);
+        registerPermission("zth.mymenu.command.open", PermissionDefault.TRUE);
+        registerPermission("zth.mymenu.command.colors", PermissionDefault.TRUE);
+        registerPermission("zth.mymenu.command.list", PermissionDefault.OP);
+        registerPermission("zth.mymenu.command.reload", PermissionDefault.OP);
+    }
+
+    @Override
     public void onEnable() {
         // Plugin startup logic
         if (!setupEconomy()) {
             getLogger().warning("Vault not found! Economy features will be disabled.");
         }
+
+        MenuManager.initialize(this);
 
         // 注册所有菜单
         registerMenus();
@@ -53,5 +66,11 @@ public final class ZthMyMenu extends JavaPlugin {
         }
         econ = rsp.getProvider();
         return econ != null;
+    }
+
+    private void registerPermission(String name, PermissionDefault defaultValue) {
+        if (getServer().getPluginManager().getPermission(name) == null) {
+            getServer().getPluginManager().addPermission(new Permission(name, defaultValue));
+        }
     }
 }
