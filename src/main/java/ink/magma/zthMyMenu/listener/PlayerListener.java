@@ -43,7 +43,7 @@ public class PlayerListener implements Listener {
             if ((currentTime - sneakTime) <= SNEAK_TIMEOUT) {
                 if (player.hasPermission("zth.mymenu.command.menu")) {
                     event.setCancelled(true);
-                    MenuManager.openMenu(player, "quick_menu", null);
+                    MenuManager.openMenu(player, "quick_menu");
                 }
                 sneakTimestamps.remove(playerUUID, sneakTime);
             }

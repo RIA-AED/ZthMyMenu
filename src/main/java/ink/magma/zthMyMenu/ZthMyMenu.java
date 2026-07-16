@@ -10,7 +10,11 @@ import ink.magma.zthMyMenu.listener.PlayerListener;
 import ink.magma.zthMyMenu.menu.MenuManager;
 import ink.magma.zthMyMenu.menu.impl.AccessibilityMenu;
 import ink.magma.zthMyMenu.menu.impl.MySpawnMenu;
+import ink.magma.zthMyMenu.menu.impl.PreferencesMenu;
 import ink.magma.zthMyMenu.menu.impl.QuickMenu;
+import ink.magma.zthMyMenu.menu.impl.ServicesMenu;
+import ink.magma.zthMyMenu.menu.impl.ToolsMenu;
+import ink.magma.zthMyMenu.menu.impl.TravelMenu;
 import net.milkbowl.vault.economy.Economy;
 
 public final class ZthMyMenu extends JavaPlugin {
@@ -20,7 +24,6 @@ public final class ZthMyMenu extends JavaPlugin {
     public void onLoad() {
         registerPermission("zth.mymenu.command.menu", PermissionDefault.TRUE);
         registerPermission("zth.mymenu.command.open", PermissionDefault.TRUE);
-        registerPermission("zth.mymenu.command.colors", PermissionDefault.TRUE);
         registerPermission("zth.mymenu.command.list", PermissionDefault.OP);
         registerPermission("zth.mymenu.command.reload", PermissionDefault.OP);
     }
@@ -46,6 +49,10 @@ public final class ZthMyMenu extends JavaPlugin {
 
     private void registerMenus() {
         MenuManager.registerMenu(new QuickMenu());
+        MenuManager.registerMenu(new TravelMenu());
+        MenuManager.registerMenu(new ToolsMenu());
+        MenuManager.registerMenu(new PreferencesMenu());
+        MenuManager.registerMenu(new ServicesMenu());
         MenuManager.registerMenu(new AccessibilityMenu());
         MenuManager.registerMenu(new MySpawnMenu());
         // 未来可以在这里注册更多菜单

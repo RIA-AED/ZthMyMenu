@@ -1,10 +1,11 @@
 package ink.magma.zthMyMenu.menu;
 
-import net.kyori.adventure.inventory.Book;
+import io.papermc.paper.dialog.Dialog;
 import org.bukkit.entity.Player;
 
 import javax.annotation.Nullable;
 
+@SuppressWarnings("UnstableApiUsage")
 public interface Menu {
     /**
      * 获取此菜单的唯一ID
@@ -19,10 +20,18 @@ public interface Menu {
     String getName();
 
     /**
-     * 为特定玩家构建并返回此菜单的书本对象
-     * @param player 目标玩家
-     * @param fromMenu 打开此菜单的上一个菜单, 如果是直接打开则为 null
-     * @return 构建好的书本
+     * 获取此菜单的固定父级菜单 ID
+     * @return 父级菜单 ID, 根菜单返回 null
      */
-    Book getBook(Player player, @Nullable Menu fromMenu);
+    default @Nullable String getParentId() {
+        return null;
+    }
+
+    /**
+     * 为特定玩家构建并返回此菜单的对话框
+     * @param player 目标玩家
+     * @param parentMenu 此菜单的父级菜单, 根菜单为 null
+     * @return 构建好的对话框
+     */
+    Dialog createDialog(Player player, @Nullable Menu parentMenu);
 }

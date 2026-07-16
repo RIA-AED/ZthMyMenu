@@ -2,12 +2,15 @@ package ink.magma.zthMyMenu.menu;
 
 import org.bukkit.plugin.Plugin;
 import org.bukkit.entity.Player;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-public class MenuManager {
+@SuppressWarnings("UnstableApiUsage")
+public final class MenuManager {
     private static final Map<String, Menu> menus = new ConcurrentHashMap<>();
     private static Plugin plugin;
 
@@ -38,18 +41,18 @@ public class MenuManager {
      *
      * @param player   目标玩家
      * @param menuId   目标菜单的ID
-     * @param fromMenuId 打开此菜单的上一个菜单的ID, 如果是直接打开则为 null
      */
-    public static void openMenu(Player player, String menuId, String fromMenuId) {
+    public static void openMenu(Player player, String menuId) {
         player.getScheduler().execute(plugin, () -> {
             Menu menu = menus.get(menuId);
             if (menu == null) {
-                player.sendMessage("Menu not found: " + menuId);
+                player.sendMessage(Component.text("Menu not found: " + menuId, NamedTextColor.RED));
                 return;
             }
 
-            Menu fromMenu = fromMenuId == null ? null : menus.get(fromMenuId);
-            player.openBook(menu.getBook(player, fromMenu));
+            String parentId = menu.getParentId();
+            Menu parentMenu = parentId == null ? null : menus.get(parentId);
+            player.showDialog(menu.createDialog(player, parentMenu));
         }, null, 1L);
     }
 }
