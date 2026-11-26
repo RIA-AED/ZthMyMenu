@@ -156,13 +156,13 @@ public class QuickMenu implements Menu {
                 .appendNewline()
                 .append(createButton(
                         "/openspecificstorybook 1",
-                        "<dark_aqua>[故事箱 · 漂流瓶]</dark_aqua>",
+                        "<dark_aqua>[故事箱 · 教程]</dark_aqua>",
                         "<gray>点击查看使用教程</gray>"
                 ))
                 .append(Component.text(" "))
                 .append(createButton(
                         "/randomstorybook",
-                        "<dark_aqua>[故事箱 · 漂流瓶]</dark_aqua>",
+                        "<dark_aqua>[故事箱 · 随机]</dark_aqua>",
                         "<gray>点击随机看一本书</gray>"
                 ))
                 .appendNewline()
